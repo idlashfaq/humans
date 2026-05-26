@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>humans.com — A Sanctuary for Conscious Alignment</title>
+    <style>
+        /* --- DESIGN TOKENS & SYSTEM VARIABLES --- */
+        :root {
+            --bg-base: #fbfcf9;
+            --bg-footer: #f3f5f0;
+            --text-main: #1c1e1b;
+            --text-muted: #5e645b;
+            --accent-emerald: #0f9f68;
+            --accent-ocean: #0284c7;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --radius-premium: 32px;
+            --radius-subtle: 16px;
+            --transition-organic: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- BASE RESET & LUMINESCENT BACKGROUND --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Multi-layer ambient glowing backgrounds to evoke deep peace */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(15, 159, 104, 0.06) 0px, transparent 40%),
+                radial-gradient(at 100% 40%, rgba(2, 132, 199, 0.05) 0px, transparent 50%),
+                radial-gradient(at 20% 80%, rgba(15, 159, 104, 0.04) 0px, transparent 45%);
+            background-attachment: fixed;
+            padding-top: 100px; /* Offset for the fixed floating header */
+        }
+
+        /* --- DISTINCT FIXED FLOATING HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.8px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-organic);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- MAIN LAYOUT CONTAINER --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 80px 24px;
+        }
+
+        /* --- HERO OBJECTIVE SECTION --- */
+        .hero {
+            text-align: center;
+            max-width: 820px;
+            margin: 60px auto 48px auto;
+        }
+
+        .tagline {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--accent-emerald);
+            background: rgba(15, 159, 104, 0.08);
+            padding: 6px 18px;
+            border-radius: 100px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 54px;
+            font-weight: 300;
+            letter-spacing: -2px;
+            line-height: 1.15;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 font {
+            font-weight: 600;
+            background: linear-gradient(to right, var(--accent-emerald), var(--accent-ocean));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 21px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 44px;
+        }
+
+        /* --- TOTAL MEMBERS METRIC BANNER --- */
+        .metrics-banner {
+            max-width: 900px;
+            margin: 0 auto 120px auto;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8), rgba(255,255,255,0.4));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-premium);
+            padding: 32px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.01), inset 0 1px 0 #fff;
+        }
+
+        .metric-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .pulse-indicator {
+            width: 14px;
+            height: 14px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .pulse-indicator::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            animation: pulse-ring 2.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+            top: 0;
+            left: 0;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 0.8; }
+            80%, 100% { transform: scale(3); opacity: 0; }
+        }
+
+        .metric-number {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--text-main), #4b5563);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .ticker-group {
+            text-align: right;
+            max-width: 400px;
+        }
+
+        .ticker-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-emerald);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .ticker-text {
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 400;
+            font-style: italic;
+            transition: opacity 0.5s ease;
+        }
+
+        /* --- THE ELEVATED FOUNDATION PILLARS --- */
+        .pillars-section {
+            margin-bottom: 140px;
+            scroll-margin-top: 120px; /* Adjusted map alignment for sticky header */
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 64px auto;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 300;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .pillars-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .pillar-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 2fr;
+            align-items: center;
+            gap: 48px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-premium);
+            padding: 56px 48px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.015), inset 0 1px 0 rgba(255,255,255,0.9);
+            transition: var(--transition-organic);
+        }
+
+        .pillar-row:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(15, 159, 104, 0.25);
+            box-shadow: 0 50px 90px rgba(15, 159, 104, 0.03), inset 0 1px 0 rgba(255,255,255,1);
+        }
+
+        .pillar-id {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+            opacity: 0.8;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pillar-title h3 {
+            font-size: 26px;
+            font-weight: 500;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .pillar-body p {
+            font-size: 17px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- GOVERNANCE BANNER --- */
+        .governance-section {
+            background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(243,245,240,0.6));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-premium);
+            padding: 56px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 120px;
+        }
+
+        .governance-text {
+            flex: 1;
+        }
+
+        .governance-text h2 {
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .governance-text p {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        /* --- SIGNUP / INITIATION INTEGRATED FORM --- */
+        .signup-container {
+            max-width: 640px;
+            margin: 0 auto 120px auto;
+            scroll-margin-top: 120px; /* Adjusted alignment for sticky header */
+        }
+
+        .signup-container h2 {
+            font-size: 36px;
+            font-weight: 300;
+            text-align: center;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .signup-container p.subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-subtle);
+            border: 1px solid rgba(0,0,0,0.06);
+            background: rgba(255,255,255,0.7);
+            font-size: 16px;
+            color: var(--text-main);
+            transition: var(--transition-organic);
+            outline: none;
+        }
+
+        .form-input:focus {
+            background: #ffffff;
+            border-color: var(--accent-emerald);
+            box-shadow: 0 0 0 4px rgba(15, 159, 104, 0.06);
+        }
+
+        /* Clauses Checklist within Form */
+        .clause-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(0,0,0,0.03);
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
+            transition: var(--transition-organic);
+        }
+
+        .clause-box:hover {
+            background: rgba(255,255,255,0.85);
+            border-color: rgba(15, 159, 104, 0.2);
+        }
+
+        .clause-box input[type="checkbox"] {
+            margin-top: 5px;
+            accent-color: var(--accent-emerald);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .clause-box-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .clause-box-text p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* --- INTERACTIVE ACTIONS & INTERFACE --- */
+        .btn {
+            display: inline-block;
+            background: var(--text-main);
+            color: var(--bg-base);
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: var(--radius-subtle);
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition-organic);
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--text-main);
+            border-color: var(--text-main);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: var(--text-main);
+        }
+
+        /* --- PREMIUM STRUCTURAL FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background-color: var(--bg-footer);
+            padding: 80px 24px 48px 24px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 64px;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand p {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 340px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .footer-column h5 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            font-size: 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-organic);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--text-main);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 968px) {
+            .pillar-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 40px;
+            }
+            .pillar-id { font-size: 24px; }
+            .pillar-title h3 { font-size: 22px; }
+            .pillar-body p { font-size: 15.5px; }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 38px; }
+            .hero p { font-size: 18px; }
+            .nav-links { display: none; } /* Clean look for mobile headers */
+            .metrics-banner {
+                flex-direction: column;
+                gap: 24px;
+                padding: 32px;
+                text-align: center;
+            }
+            .ticker-group { text-align: center; }
+            .governance-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 36px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .footer-brand {
+                grid-column: span 1;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Distinct Floating Glass Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-dot"></div>
+                humans.com
+            </a>
+            <nav class="nav-links">
+                <a href="#pillars">The Pillars</a>
+                <a href="#initiation-zone">The Accord</a>
+                <a href="#initiation-zone" class="btn btn-outline" style="padding: 10px 22px; font-size: 14px;">Sign Accord</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Objective Hero Heading -->
+        <section class="hero">
+            <span class="tagline">An Intentional Digital Sanctuary</span>
+            <h1>Gathering people with <font>pure hearts</font> to cultivate global peace.</h1>
+            <p>We are building a verified collective of individuals aligned through a shared moral code. No outrage algorithms, no synthetic bias—just uncompromised human synergy.</p>
+            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                <a href="#initiation-zone" class="btn">Enter the Accord</a>
+                <a href="#pillars" class="btn btn-outline">Explore the Pillars</a>
+            </div>
+        </section>
+
+        <!-- LIVE COLLECTIVE COUNTER BANNER -->
+        <section class="metrics-banner">
+            <div class="metric-group">
+                <div class="pulse-indicator"></div>
+                <div>
+                    <div class="metric-number">4,812</div>
+                    <div class="metric-label">Aligned Souls</div>
+                </div>
+            </div>
+            <div class="ticker-group">
+                <div class="ticker-label">Live Global Nodes</div>
+                <div class="ticker-text" id="live-nodes-ticker">A new member from London, UK just signed the accord...</div>
+            </div>
+        </section>
+
+        <!-- THE PROMINENT FOUNDATION PILLARS SECTION -->
+        <section class="pillars-section" id="pillars">
+            <div class="section-header">
+                <h2>Our Foundation Pillars</h2>
+                <p>The unyielding ethical infrastructure that defines every connection and voice on humans.com.</p>
+            </div>
+
+            <div class="pillars-stack">
+                
+                <!-- Pillar 1 -->
+                <div class="pillar-row">
+                    <div class="pillar-id">I</div>
+                    <div class="pillar-title">
+                        <h3>Radical<br>Moral Alignment</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>We filter out metrics of vanity, performance, and social judgment. This space is entirely dedicated to absolute sincerity, truthfulness, and goodwill. Every member is verified against foundational pillars of human decency before full entry to protect the community's safe emotional baseline.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-row">
+                    <div class="pillar-id">II</div>
+                    <div class="pillar-title">
+                        <h3>Active<br>Global Peacekeeping</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>We shift human attention entirely away from engineered political screaming matches. Instead, our architecture focuses human intelligence directly onto real-world collaborative problem-solving, quiet localized support networks, and constructive, borderless progress.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-row">
+                    <div class="pillar-id">III</div>
+                    <div class="pillar-title">
+                        <h3>Defiant<br>Anti-War Voice</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>This platform stands as an unambiguous megaphone against global evils. We explicitly reject and de-platform state-sponsored violence, nationalistic hatred, and divisive warfare propaganda. A pure heart recognizes the absolute sanctity of human life above geopolitical borders.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="pillar-row">
+                    <div class="pillar-id">IV</div>
+                    <div class="pillar-title">
+                        <h3>Sovereign Clean<br>Governance</h3>
+                    </div>
+                    <div class="pillar-body">
+                        <p>Integrity here is absolute and self-policed. There are no centralized algorithmic dictator matrices. Trust and safety are upheld through decentralized peer councils. If a voice knowingly introduces malice or breaches our core clauses, they are cleanly and permanently removed from the platform.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- The Removal System Banner -->
+        <section class="governance-section">
+            <div class="governance-text">
+                <h2>Protected by Collective Governance</h2>
+                <p>Entry to humans.com requires explicit, binding agreement to our community clauses. To preserve the integrity of this sanctuary, members who intentionally violate these principles are permanently and cleanly removed by decentralized peer-moderation. Integrity is non-negotiable.</p>
+            </div>
+            <div>
+                <a href="#initiation-zone" class="btn" style="white-space: nowrap;">Read & Sign</a>
+            </div>
+        </section>
+
+        <!-- Dynamic SignUp/Initiation Zone -->
+        <section class="signup-container" id="initiation-zone">
+            <h2>The Initiation Accord</h2>
+            <p class="subtitle">Complete your details and align with our core governance rules to claim your space.</p>
+            
+            <div class="glass-card">
+                <form class="signup-form" onsubmit="event.preventDefault(); alert('Your request for alignment has been submitted with pure intent.');">
+                    
+                    <div class="form-group">
+                        <label for="name">Your True Name</label>
+                        <input type="text" id="name" required class="form-input" placeholder="Full Legal or Sincere Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Digital Coordinates</label>
+                        <input type="email" id="email" required class="form-input" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group" style="gap: 12px; margin-top: 8px;">
+                        <label>The Global Peace & Anti-War Clauses</label>
+                        
+                        <label class="clause-box">
+                            <input type="checkbox" required>
+                            <div class="clause-box-text">
+                                <h4>Radical Goodwill</h4>
+                                <p>I pledge to communicate without passive-aggression, hidden agendas, or toxic patterns.</p>
+                            </div>
+                        </label>
+
+                        <label class="clause-box">
+                            <input type="checkbox" required>
+                            <div class="clause-box-text">
+                                <h4>Active Non-Aggression & Anti-War Alignment</h4>
+                                <p>I explicitly reject the glorification of war, nationalistic hatred, and geopolitical aggression. I will use my voice to actively advocate for global de-escalation and human sanctity over borders.</p>
+                            </div>
+                        </label>
+
+                        <label class="clause-box">
+                            <input type="checkbox" required>
+                            <div class="clause-box-text">
+                                <h4>The Sovereign Broadcast Accord</h4>
+                                <p>I agree to lend the weight of my verified presence to the collective, peaceful broadcast of this platform, ensuring our united stance against systemic violence reaches global leaders and media platforms.</p>
+                            </div>
+                        </label>
+
+                        <label class="clause-box">
+                            <input type="checkbox" required>
+                            <div class="clause-box-text">
+                                <h4>Accountable Presence</h4>
+                                <p>I understand and accept that if my conduct causes systemic division or violates these peace accords, I will be cleanly and permanently removed.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="margin-top: 12px;">Sign the Manifesto & Register</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Deep Contrast Premium Footer Structure -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-dot"></div>
+                    humans.com
+                </a>
+                <p>An international ecosystem protecting uncompromised human synergy. Free from commercial biases, engineered outrage, and state rhetoric.</p>
+            </div>
+            <div class="footer-column">
+                <h5>The Collective</h5>
+                <ul>
+                    <li><a href="#pillars">Core Pillars</a></li>
+                    <li><a href="#initiation-zone">The Accord Agreement</a></li>
+                    <li><a href="#">Global Metrics</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Governance</h5>
+                <ul>
+                    <li><a href="#">Peer Council Protocols</a></li>
+                    <li><a href="#">The Clean Removal System</a></li>
+                    <li><a href="#">Verification Safety</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 humans.com. Cultivating dynamic peace globally. All rights reserved.</div>
+            <div style="display: flex; gap: 24px;">
+                <span style="display: inline-flex; align-items: center; gap: 6px;">
+                    <span style="width: 6px; height: 6px; background: var(--accent-emerald); border-radius: 50%;"></span>
+                    Network Secure
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Javascript Ticker Automation -->
+    <script>
+        const nodes = [
+            "A new member from London, UK just signed the accord...",
+            "A verified node activated in Lahore, Pakistan...",
+            "A peace advocate from Tokyo, Japan joined the broadcast...",
+            "A humanitarian coordinator from Geneva, Switzerland verified...",
+            "A new member from New York, USA just pledged alignment..."
+        ];
+        
+        let index = 0;
+        const tickerElement = document.getElementById("live-nodes-ticker");
+
+        setInterval(() => {
+            index = (index + 1) % nodes.length;
+            tickerElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                tickerElement.innerText = nodes[index];
+                tickerElement.style.opacity = 1;
+            }, 500);
+        }, 5000);
+    </script>
+
+</body>
+</html>
